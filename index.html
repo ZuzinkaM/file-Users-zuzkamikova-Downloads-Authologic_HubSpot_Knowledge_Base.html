@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HubSpot Knowledge Base — Authologic</title>
+<meta name="description" content="HubSpot Knowledge Base for Authologic — CRM, Marketing, Sales, Automation, Reporting and Settings.">
+<style>
+:root{
+  --ink:#0B0920;
+  --ink-2:#19152F;
+  --purple:#7B5CFF;
+  --violet:#9A54FF;
+  --magenta:#D34BE7;
+  --lavender:#F5F0FF;
+  --lavender-2:#ECE5FF;
+  --line:#E6E0F2;
+  --muted:#6F6A7F;
+  --white:#fff;
+  --green:#B9FF7A;
+  --shadow:0 18px 50px rgba(25,16,61,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--ink);
+  background:#fff;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height:1.65;
+}
+a{color:inherit}
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(255,255,255,.9);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(230,224,242,.9);
+}
+.topbar-inner{
+  max-width:1280px;margin:auto;padding:16px 28px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.03em}
+.brand-mark{
+  width:29px;height:29px;border-radius:9px;
+  background:linear-gradient(135deg,var(--magenta),var(--purple));
+  position:relative;
+}
+.brand-mark:after{
+  content:"";position:absolute;width:9px;height:9px;border:2px solid #fff;
+  border-radius:50%;left:8px;top:8px;
+}
+.badge{
+  font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;
+  background:var(--lavender);color:#5E46C7;
+}
+.hero{
+  background:
+    radial-gradient(circle at 75% 20%, rgba(211,75,231,.42), transparent 25%),
+    radial-gradient(circle at 15% 85%, rgba(123,92,255,.35), transparent 30%),
+    linear-gradient(135deg,#09061A 0%,#171033 55%,#25124A 100%);
+  color:#fff;
+  padding:88px 28px 82px;
+  overflow:hidden;
+}
+.hero-inner{max-width:1280px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:end}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  color:#DCD2FF;margin-bottom:20px;
+}
+.eyebrow span{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 16px rgba(185,255,122,.7)}
+h1{
+  font-size:clamp(48px,7vw,92px);line-height:.95;letter-spacing:-.065em;
+  margin:0 0 26px;max-width:900px;
+}
+.gradient-text{
+  background:linear-gradient(90deg,#fff 0%,#C9B9FF 48%,#E66BF0 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{font-size:18px;color:#D7D1E8;max-width:680px;margin:0}
+.meta-card{
+  padding:24px;border:1px solid rgba(255,255,255,.15);
+  border-radius:24px;background:rgba(255,255,255,.07);
+  box-shadow:0 24px 70px rgba(0,0,0,.2);
+}
+.meta-card .label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#AFA5C9;font-weight:800}
+.meta-card strong{display:block;font-size:18px;margin:4px 0 18px}
+.meta-row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid rgba(255,255,255,.11);font-size:13px;color:#D7D1E8}
+.meta-row b{color:#fff}
+.layout{max-width:1280px;margin:auto;padding:48px 28px 100px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:55px}
+.sidebar{position:sticky;top:88px;align-self:start}
+.sidebar-title{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#918A9F;font-weight:800;margin-bottom:12px}
+.sidebar a{display:block;text-decoration:none;color:#686274;padding:8px 12px;border-left:2px solid transparent;font-size:14px}
+.sidebar a:hover{color:var(--ink);border-color:var(--purple);background:var(--lavender)}
+.content{min-width:0}
+.search{
+  display:flex;align-items:center;gap:12px;margin-bottom:35px;
+  border:1px solid var(--line);border-radius:15px;padding:12px 16px;
+  box-shadow:0 8px 25px rgba(25,16,61,.05);
+}
+.search input{border:0;outline:0;font:inherit;width:100%;font-size:14px}
+.search svg{width:18px;color:#8D8797}
+.section{scroll-margin-top:100px;margin:0 0 60px}
+.section-heading{display:flex;align-items:flex-start;gap:16px;margin-bottom:20px}
+.num{
+  flex:0 0 auto;width:36px;height:36px;border-radius:11px;
+  display:grid;place-items:center;background:var(--lavender);color:#6547D5;font-weight:900;font-size:13px;
+}
+h2{font-size:30px;line-height:1.1;letter-spacing:-.035em;margin:2px 0 0}
+h3{font-size:20px;line-height:1.25;letter-spacing:-.02em;margin:28px 0 9px}
+p{margin:8px 0 15px}
+ul{margin:10px 0 20px;padding-left:22px}
+li{margin:6px 0}
+.card{
+  border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:15px 0;
+  background:#fff;box-shadow:0 8px 30px rgba(25,16,61,.04);
+}
+.card.soft{background:linear-gradient(135deg,#FAF8FF,#F4EEFF);border-color:#E4D9FF}
+.callout{
+  border-radius:17px;padding:18px 20px;margin:18px 0;
+  background:var(--ink);color:#fff;
+  position:relative;overflow:hidden;
+}
+.callout:before{content:"";position:absolute;inset:auto -30px -50px auto;width:180px;height:180px;border-radius:50%;background:linear-gradient(135deg,var(--magenta),var(--purple));opacity:.35;filter:blur(12px)}
+.callout > *{position:relative}
+.callout strong{color:#fff}
+.callout p{color:#DAD5E6}
+.callout .icon{font-size:18px;margin-right:7px}
+.tag{
+  display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;
+  color:#5B40C5;background:var(--lavender);padding:5px 8px;border-radius:7px;margin:0 5px 5px 0
+}
+.flow{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 18px
+}
+.flow .step{background:#F7F5FA;border:1px solid #E7E2ED;padding:9px 11px;border-radius:9px;font-size:12px;font-weight:700}
+.flow .arrow{color:#9A91A5;font-weight:900}
+.note{font-size:13px;color:var(--muted)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#8B8295;font-weight:800}
+footer{
+  background:var(--ink);color:#BDB6CF;padding:34px 28px;
+}
+.footer-inner{max-width:1280px;margin:auto;display:flex;justify-content:space-between;gap:20px;align-items:center}
+footer strong{color:#fff}
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr}
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:relative;top:auto;display:flex;overflow:auto;gap:6px;padding-bottom:8px}
+  .sidebar-title{display:none}
+  .sidebar a{white-space:nowrap;border-left:0;border-bottom:2px solid transparent}
+}
+@media(max-width:650px){
+  .topbar-inner{padding:13px 18px}.hero{padding:60px 20px}
+  .layout{padding:32px 20px 70px}.hero p{font-size:16px}
+  .two-col{grid-template-columns:1fr}.meta-card{margin-top:10px}
+  h2{font-size:26px}.card{padding:18px}
+}
+@media print{
+  .topbar,.sidebar,.search{display:none!important}
+  .hero{padding:40px;color:#000;background:#fff}
+  .hero p,.meta-card{color:#333}.meta-card{border:1px solid #ddd;background:#fff}
+  .layout{display:block;padding:20px}
+  .section{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="brand-mark"></span><span>Authologic</span><span class="badge">HubSpot Knowledge Base</span></div>
+    <div class="badge">Updated Aug 18, 2026</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow"><span></span> Internal marketing handbook</div>
+      <h1><span class="gradient-text">HubSpot</span><br>Knowledge Base</h1>
+      <p>A practical guide to how we use HubSpot across CRM, Marketing, Sales, Automation, Reporting and Settings.</p>
+    </div>
+    <div class="meta-card">
+      <div class="label">Document owner</div>
+      <strong>Zuzana Hasko</strong>
+      <div class="meta-row"><span>Last updated</span><b>Aug 18, 2026</b></div>
+      <div class="meta-row"><span>Scope</span><b>CRM · Marketing · Sales</b></div>
+      <div class="meta-row"><span>Format</span><b>Internal reference</b></div>
+    </div>
+  </div>
+</section>
+
+<main class="layout">
+  <nav class="sidebar" aria-label="Table of contents">
+    <div class="sidebar-title">Contents</div>
+    <a href="#crm">CRM</a>
+    <a href="#segments">Segments</a>
+    <a href="#marketing">Marketing</a>
+    <a href="#seo">SEO</a>
+    <a href="#campaigns">Campaigns</a>
+    <a href="#email">Email</a>
+    <a href="#social">Social</a>
+    <a href="#ads">Ads</a>
+    <a href="#events">Events</a>
+    <a href="#forms">Forms & CTAs</a>
+    <a href="#brand">Brand</a>
+    <a href="#files">Files</a>
+    <a href="#sales">Sales</a>
+    <a href="#documents">Documents</a>
+    <a href="#scheduler">Meeting scheduler</a>
+    <a href="#sequences">Sequences</a>
+    <a href="#automation">Automation</a>
+    <a href="#workflows">Workflows</a>
+    <a href="#reporting">Reporting</a>
+    <a href="#properties">Properties</a>
+  </nav>
+
+  <div class="content">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+      <input id="search" type="search" placeholder="Search this knowledge base…" aria-label="Search">
+    </div>
+
+    <section class="section" id="crm">
+      <div class="section-heading"><div class="num">01</div><h2>CRM</h2></div>
+      <p>CRM database logic relies on three core pillars: <strong>Contacts, Companies, and Deals.</strong></p>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="kicker">Contacts</div>
+          <h3>Core interaction record</h3>
+          <p>The Contact record is our core holder of interaction data.</p>
+          <div class="flow">
+            <span class="step">Lead</span><span class="arrow">→</span><span class="step">Product Trial</span><span class="arrow">→</span><span class="step">PQL</span><span class="arrow">→</span><span class="step">Qualified</span><span class="arrow">→</span><span class="step">Evaluation</span><span class="arrow">→</span><span class="step">Opportunity</span><span class="arrow">→</span><span class="step">Onboarding</span><span class="arrow">→</span><span class="step">Customer</span><span class="arrow">→</span><span class="step">Expansion</span><span class="arrow">→</span><span class="step">Unqualified</span><span class="arrow">→</span><span class="step">Churned</span>
+          </div>
+          <p class="note">For detailed explanation of each stage, please refer to the Manual.</p>
+        </div>
+
+        <div class="card">
+          <div class="kicker">Companies</div>
+          <h3>Master company record</h3>
+          <p>The Company record is our master container consolidating activities, metrics, and lifecycle data across multiple associated contacts.</p>
+          <p>The stages of companies are the same as stages for contacts.</p>
+          <p><strong>Every company has to have an associated contact and vice versa.</strong></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="kicker">Deals</div>
+        <h3>Revenue & pipeline tracking</h3>
+        <p>The Deal record is our primary vehicle for tracking live corporate revenue opportunities, pipeline velocities, and strategic channel alliance performance. In marketing, I use Deals as the primary vehicle for marketing performance evaluation and build dashboards around it most of the time.</p>
+        <p>Deals that Sales moves to Closed-Lost are automatically required to include a reason for losing the deal from the dropdown menu. This is useful for Marketing as well, especially if we ever decide to run a reactivation campaign in the future.</p>
+      </div>
+
+      <div class="callout">
+        <strong><span class="icon">💡</span>Important</strong>
+        <p>Country fields exist on both Contact and Company records, but they aren't connected. On the Deal record, we have a Region field, and it is automatically populated by the system based on the primary associated Company's country.</p>
+        <p>If you want to create marketing reports based on Deals and segment them by country, you can't do that at the moment — you have to use either Company or Contact data instead.</p>
+        <p>The same applies to Industry. We don't track it at the Deal level; it's only captured on Company records.</p>
+      </div>
+    </section>
+
+    <section class="section" id="segments">
+      <div class="section-heading"><div class="num">02</div><h2>Segments</h2></div>
+      <div class="card soft">
+        <p>HubSpot segments (formerly known as lists) are active or static groups of contacts, companies, deals, or tickets, organized by shared attributes or behaviors.</p>
+        <div class="two-col">
+          <div><span class="tag">Active segments</span><p>Automatically update in real-time.</p></div>
+          <div><span class="tag">Static segments</span><p>Remain fixed once created.</p></div>
+        </div>
+        <p><strong>Use:</strong> Essential for targeted email campaigns or workflow automation.</p>
+      </div>
+    </section>
+
+    <section class="section" id="marketing">
+      <div class="section-heading"><div class="num">03</div><h2>Marketing</h2></div>
+
+      <div class="card" id="seo">
+        <div class="kicker">SEO</div>
+        <h3>Built-in SEO tools</h3>
+        <p>We have a built-in set of SEO tools that makes it easy to plan, optimize, and track how our website is performing in organic search.</p>
+        <ul>
+          <li><strong>SEO Recommendations:</strong> Scans any URL to find technical and on-page issues and provides a prioritized, actionable list to fix them.</li>
+          <li><strong>Content Strategy & Topic Clusters:</strong> Helps build topical authority by organizing content around a central "pillar page" linked to related subtopic blog posts and pages.</li>
+        </ul>
+      </div>
+
+      <div class="card" id="campaigns">
+        <div class="kicker">Campaigns</div>
+        <h3>One strategic goal, one view</h3>
+        <p>A HubSpot campaign is a centralized tool used to organize, execute, and measure all marketing activities and content tied to a single strategic goal.</p>
+        <p>Instead of tracking landing pages, emails, social posts, and ads separately, a campaign groups them together so you can see how all your channels work as one unified effort.</p>
+        <p>Previously tested on events (Identity Week 2026), where it grouped social media, emails, contacts influenced, and more, while being able to tie it back to budget, costs and ROI.</p>
+        <p><strong>Benefit:</strong> You can track the collective performance and ROI across all connected channels rather than looking at isolated metrics.</p>
+      </div>
+
+      <div class="card" id="email">
+        <div class="kicker">Email</div>
+        <h3>Commercial email</h3>
+        <p>A feature that lets you create, personalize, send, and track commercial emails.</p>
+        <div class="callout">
+          <strong>💡 Important</strong>
+          <p>With every marketing email, make sure to tick off in "Don't send to" the <strong>Exclusion list</strong>.</p>
+          <p>What is on the list: This segment automatically identifies companies that should be excluded from outbound, including active clients, ex-clients, partners, competitors (if they are in our database), and records marked as unqualified.</p>
+          <p>It also flags companies with active sales deals or those currently in the 180-day "cooldown" phase following a lost opportunity.</p>
+        </div>
+        <p class="note"><strong>Customer communication:</strong> Regular communication with our customers is run through Pylon by Helena. She's responsible only for communication which is result of an agreement obligation: maintenance downtimes, API changes, and product changes visible to existing customers. Communication frequency is based on events and is targeted only to those customers who are using the affected scope.</p>
+      </div>
+
+      <div class="card" id="social">
+        <div class="kicker">Social</div>
+        <h3>Social media management</h3>
+        <p>Social is an integrated social media management tool that connects your social networks directly to your CRM and marketing data. So far, we have connected company LinkedIn, YouTube and Twitter.</p>
+        <p>You can directly draft and publish content to social media platforms via HubSpot so there is no need to do it separately for each platform. It also monitors brand mentions, industry keywords, and competitor performance to spot trends or public feedback in real time.</p>
+        <ul>
+          <li><strong>Publishing and Scheduling:</strong> Draft and publish content to platforms like LinkedIn, Facebook, Instagram, TikTok, YouTube, and X at optimal times.</li>
+          <li><strong>CRM Integration:</strong> Connect social interactions directly to your HubSpot CRM to track which posts turn into real leads and revenue.</li>
+          <li><strong>AI Tools:</strong> Use AI-powered generators to write post captions and create images.</li>
+          <li><strong>Monitoring and Listening:</strong> Track brand mentions, comments, and industry keywords.</li>
+          <li><strong>Analytics:</strong> Analyze post performance, clicks, impressions, and ROI.</li>
+        </ul>
+      </div>
+
+      <div class="two-col">
+        <div class="card" id="ads">
+          <div class="kicker">Ads</div>
+          <h3>Paid campaigns</h3>
+          <p>HubSpot Ads helps us manage paid campaigns across platforms like Meta, Google, LinkedIn, and TikTok, all from one place.</p>
+          <p>The best part is that it ties ad spend directly to real business outcomes, like new leads and revenue, so we aren't just looking at clicks and impressions.</p>
+        </div>
+
+        <div class="card" id="events">
+          <div class="kicker">Events</div>
+          <h3>Track attendance & engagement</h3>
+          <p>Think of Events as the way we track how people interact with our live sessions, like webinars. Whether someone registers, shows up, or misses out, we log it all.</p>
+          <p>This helps us see how engaged people are, measure campaign performance, and better understand the path a customer takes from first interest to conversion.</p>
+          <p class="note">It can be synced from tools like Zoom, Microsoft Teams, or Eventbrite.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card" id="forms">
+          <div class="kicker">Forms</div>
+          <h3>Visitor data collection</h3>
+          <p>Forms are how we collect visitor info. You can embed them on our site or send out standalone links. They're our go-to for things like gated content, webinar sign-ups, or building our newsletter list.</p>
+        </div>
+        <div class="card">
+          <div class="kicker">CTAs</div>
+          <h3>Drive the next action</h3>
+          <p>CTAs are the buttons, banners, and pop-ups that prompt people to take the next step. Whether it's booking a demo or grabbing an ebook, these are the visual cues that drive action across our site and emails.</p>
+          <div class="callout"><strong>💡 Important</strong><p>When you're putting together a newsletter, create your buttons in the CTAs tab first — then you can easily pop them right into your email.</p></div>
+        </div>
+      </div>
+
+      <div class="card" id="brand">
+        <div class="kicker">Brand</div>
+        <h3>Central home for visual assets</h3>
+        <p>Brand is our central home for visual assets like logos, colors, and fonts. Storing them here keeps our identity consistent, making it easy to pull the right look for any landing page or email.</p>
+        <p class="note"><strong>Note:</strong> Once we wrap up the brand refresh, we'll make sure everything is uploaded and ready to go.</p>
+      </div>
+    </section>
+
+    <section class="section" id="files">
+      <div class="section-heading"><div class="num">04</div><h2>Content</h2></div>
+      <div class="card">
+        <div class="kicker">Files</div>
+        <h3>Centralised media library</h3>
+        <p>Centralised media library used to store, organise, and manage digital assets. It stores media assets (images, logos, videos) to build your website, blogs, and marketing emails.</p>
+      </div>
+    </section>
+
+    <section class="section" id="sales">
+      <div class="section-heading"><div class="num">05</div><h2>Sales</h2></div>
+
+      <div class="card" id="documents">
+        <div class="kicker">Documents</div>
+        <h3>Trackable sales collateral</h3>
+        <p>Think of HubSpot Documents as your sales-focused tracking tool. Instead of just sending a standard file, you upload your content, like a pitch deck or pricing sheet, and get a trackable link. This lets you see exactly when a prospect opens it and how they engage, which makes your follow-ups much smarter and more timely.</p>
+        <div class="two-col">
+          <div><span class="tag">Files</span><p>Stores media assets (images, logos, videos) to build your website, blogs, and marketing emails.</p></div>
+          <div><span class="tag">Documents</span><p>Shares sales collateral (pitch decks, proposals, pricing sheets) with specific prospects to close deals.</p></div>
+        </div>
+      </div>
+
+      <div class="card" id="scheduler">
+        <div class="kicker">Meeting scheduler</div>
+        <h3>Native booking tool</h3>
+        <p>Native scheduling tool that lets prospects and clients book time with you directly through a shareable calendar link.</p>
+        <p>Alternative to Calendly, Cal and other scheduling tools. On our website, we currently use Cal.</p>
+        <p class="note"><strong>Note:</strong> The Meeting Scheduler is better if we already use HubSpot CRM, but Calendly is better for standalone ease of use, and Cal.com is superior for advanced customization and data privacy.</p>
+      </div>
+
+      <div class="card" id="sequences">
+        <div class="kicker">Sequences</div>
+        <h3>Sales automation</h3>
+        <p>Sequences are sales automation — think of them as a series of automated, one-on-one emails and tasks that keep us top-of-mind with prospects.</p>
+        <p>I've used them a lot with SDRs for personalized cold outreach and following up after events in the past; they're effective for nurturing leads through multi-phase, step-by-step touchpoints.</p>
+        <p class="note"><strong>Current setup:</strong> Our SDRs are currently using Clay for automated outbound.</p>
+      </div>
+    </section>
+
+    <section class="section" id="automation">
+      <div class="section-heading"><div class="num">06</div><h2>Automation</h2></div>
+
+      <div class="card" id="workflows">
+        <div class="kicker">Workflows</div>
+        <h3>Automated logic that runs 24/7</h3>
+        <p>HubSpot workflows are an automated sequence of actions and logic that run 24/7 without manual work.</p>
+        <ul>
+          <li><strong>Lead Nurturing:</strong> Automatically send educational emails or drip campaigns when a potential customer downloads a resource or requests a pricing guide.</li>
+          <li><strong>Sales Pipeline Management:</strong> Move deals forward, assign lead owners, rotate leads fairly among reps, and create follow-up tasks if a deal sits too long.</li>
+          <li><strong>Data Clean-Up:</strong> Standardize phone numbers, fix inconsistent country fields, and sync property updates across associated contacts, companies, and deals.</li>
+        </ul>
+        <div class="callout"><strong>💡 Tip</strong><p>Building custom workflows has recently become much easier with the <strong>"Create workflow with AI"</strong> option. It can help you build a workflow in seconds.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="reporting">
+      <div class="section-heading"><div class="num">07</div><h2>Reporting</h2></div>
+      <div class="card">
+        <div class="kicker">Dashboards</div>
+        <h3>Bring your reports together</h3>
+        <p>Dashboards brings together multiple data reports into one single place. It's a drag and drop system.</p>
+        <div class="callout"><strong>💡 Tip</strong><p>Similar to workflows, building custom reports you need for your dashboard is now easier thanks to the <strong>"Create report with AI"</strong> option.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="properties">
+      <div class="section-heading"><div class="num">08</div><h2>Other — Settings</h2></div>
+      <div class="card">
+        <div class="kicker">Properties</div>
+        <h3>Your CRM data fields</h3>
+        <p>HubSpot properties are the individual data fields that store specific information on your CRM records, acting just like columns in a spreadsheet.</p>
+        <p class="note">You can view and set them up directly under <strong>Settings → Data Management → Properties</strong>.</p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div><strong>Authologic</strong> · HubSpot Knowledge Base</div>
+    <div>Internal reference · Updated Aug 18, 2026</div>
+  </div>
+</footer>
+
+<script>
+const input = document.getElementById('search');
+const sections = [...document.querySelectorAll('.section, .card')];
+
+input.addEventListener('input', () => {
+  const q = input.value.trim().toLowerCase();
+  if (!q) {
+    sections.forEach(el => el.style.display = '');
+    return;
+  }
+  sections.forEach(el => {
+    el.style.display = el.innerText.toLowerCase().includes(q) ? '' : 'none';
+  });
+});
+</script>
+</body>
+</html>
